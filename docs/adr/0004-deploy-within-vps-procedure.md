@@ -4,9 +4,10 @@ The VPS deploy procedure (webhook → deploy script → `docker compose pull && 
 
 ## Considered options
 
-- Migrating in the container entrypoint: rejected, because a failed migration becomes a restart loop and the runtime image would carry the Prisma CLI.
+- Migrating in the container entrypoint: rejected, because a failed migration becomes a restart loop (`restart: unless-stopped`) instead of a clean stop.
 - Migrating in the deploy script: rejected, because it changes shared scripts and the sudoers whitelist.
 
 ## Consequences
 
+- The image ships the Prisma CLI and `prisma/migrations`, since `migrate` runs from it. This adds to the image size and the Trivy scan surface.
 - Every migration is backward compatible (expand/contract): the old container keeps serving while the new one migrates.

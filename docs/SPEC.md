@@ -269,16 +269,16 @@ docs/adr/NNNN-*.md structural decisions (context → decision → consequences)
 
 ## 8. Roadmap (tracer bullets — each phase deployed to staging)
 
-| Phase                     | Scope                                                                                                                                                                                                                                |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **P0 Walking skeleton**   | Restructure into `src/{core,infra,app}`. Adapt the `.private` docs. Prisma + Postgres (local compose). `/api`, `/api/health`, `/api/db-health` (TDD). Standalone Dockerfile. `ci.yml` + `staging.yml`. **First real staging deploy** |
-| **P1 Auth**               | BetterAuth GitHub, personal workspace, onboarding (tz, workdays)                                                                                                                                                                     |
-| **P2 Standup (mock LLM)** | State machine, `/api/chat` + `useChat`, extraction tools, live panel, validation → Commitments/Blockers                                                                                                                              |
-| **P3 Real AI**            | Groq adapter, DB quotas, in-memory rate limit, 429 handling, single follow-up                                                                                                                                                        |
-| **P4 D+1 loop**           | Review of yesterday's commitments, statuses, carry-over, Goals                                                                                                                                                                       |
-| **P5 Dashboard**          | Contribution graph, KPIs, week view, day detail + transcript                                                                                                                                                                         |
-| **P6 Demo**               | Ephemeral user, multi-week seed, replay provider, lazy purge                                                                                                                                                                         |
-| **P7 Release v1.0.0**     | `release.yml`, prod deploy + backups, landing, privacy, settings (export/delete), CSP                                                                                                                                                |
+| Phase                     | Scope                                                                                                                                                                                                     |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **P0 Walking skeleton**   | Restructure into `src/{core,infra,app}`. Prisma + Postgres (local compose). `/api`, `/api/health`, `/api/db-health` (TDD). Standalone Dockerfile. `ci.yml` + `staging.yml`. **First real staging deploy** |
+| **P1 Auth**               | BetterAuth GitHub, personal workspace, onboarding (tz, workdays)                                                                                                                                          |
+| **P2 Standup (mock LLM)** | State machine, `/api/chat` + `useChat`, extraction tools, live panel, validation → Commitments/Blockers                                                                                                   |
+| **P3 Real AI**            | Groq adapter, DB quotas, in-memory rate limit, 429 handling, single follow-up                                                                                                                             |
+| **P4 D+1 loop**           | Review of yesterday's commitments, statuses, carry-over, Goals                                                                                                                                            |
+| **P5 Dashboard**          | Contribution graph, KPIs, week view, day detail + transcript                                                                                                                                              |
+| **P6 Demo**               | Ephemeral user, multi-week seed, replay provider, lazy purge                                                                                                                                              |
+| **P7 Release v1.0.0**     | `release.yml`, prod deploy + backups, landing, privacy, settings (export/delete), CSP                                                                                                                     |
 
 Versioning: semantic-release from `0.x`. `v1.0.0` at the end of P7.
 
@@ -286,10 +286,9 @@ Versioning: semantic-release from `0.x`. `v1.0.0` at the end of P7.
 
 Web Push reminders · email/password auth · team mode (invitations, manager view) · off-VPS backups · goal charts · public API `v1` / CLI.
 
-## 9. Known doc fixes (do in P0)
+## 9. P0 reminders
 
-- `.private/NOTES.md`: the `audit-actions (zizmor)` link points to `audit-docker-images.md` instead of `audit-github-actions.md`. Image names `frontend-*`/`backend-*` are obsolete (monolith → `kommit:<tag>`).
-- `.private/ci-cd/*` mention husky. This project uses Vite+ hooks.
+- When moving to `src/`, update `vite.config.ts` → `fmt.sortTailwindcss.stylesheet` (`./app/globals.css`).
 
 ## 10. Open verifications
 
