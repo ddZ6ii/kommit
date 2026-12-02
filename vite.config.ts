@@ -4,12 +4,36 @@ export default defineConfig({
   staged: {
     '*': 'vp check --fix',
   },
+  test: {
+    // SPEC §5: `unit` = core + client components (RTL), `integration` = infra,
+    // route handlers and server actions (real Postgres via Testcontainers).
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          include: ['src/core/**/*.test.ts', 'src/components/**/*.test.tsx'],
+          environment: 'jsdom',
+          setupFiles: ['./vitest.setup.ts'],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'integration',
+          include: ['src/infra/**/*.test.ts', 'src/app/**/*.test.ts'],
+          environment: 'node',
+          passWithNoTests: true,
+        },
+      },
+    ],
+  },
   fmt: {
     printWidth: 80,
     semi: false,
     singleQuote: true,
     sortTailwindcss: {
-      stylesheet: './app/globals.css',
+      stylesheet: './src/app/globals.css',
       functions: ['clsx', 'cn', 'cva'],
     },
   },
