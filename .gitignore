@@ -48,3 +48,6 @@ node_modules
 .env
 .env.*
 !.env.example
+
+# local-only docs (referenced by AGENTS.md, never committed)
+.private/
