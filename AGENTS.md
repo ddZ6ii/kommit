@@ -42,7 +42,7 @@ release. Add a tool name to select part of the graph. For example, run
 
 ## Project Notes
 
-- **Start here:** `docs/SPEC.md` holds the product spec, architecture, decisions, and roadmap. Read it before any feature work.
+- **Start here:** `docs/SPEC.md` holds the product spec, architecture and roadmap. Read it before any feature work. Domain terms are in `GLOSSARY.md`. The reasons behind structural choices are in `docs/adr/`: read the relevant ADR before proposing to change one.
 - Next.js app, not a Vite app: use `vp run dev` / `vp run build` / `vp run start`. Never `vp dev` / `vp build` — they start Vite, not Next.
 - Edit outside the `VITE PLUS` and `nextjs-agent-rules` markers only; `vp config` (run by `prepare` on install) and `next dev` regenerate those blocks.
 
