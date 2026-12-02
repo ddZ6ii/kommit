@@ -42,5 +42,10 @@ release. Add a tool name to select part of the graph. For example, run
 
 ## Project Notes
 
+- **Start here:** `docs/SPEC.md` holds the product spec, architecture, decisions, and roadmap. Read it before any feature work.
 - Next.js app, not a Vite app: use `vp run dev` / `vp run build` / `vp run start`. Never `vp dev` / `vp build` — they start Vite, not Next.
 - Edit outside the `VITE PLUS` and `nextjs-agent-rules` markers only; `vp config` (run by `prepare` on install) and `next dev` regenerate those blocks.
+
+## Local-Only Docs (`.private/`)
+
+`.private/` is gitignored, so search tools can't see it. It holds infra, deployment, CI/CD, versioning (branching, linear history) and audit docs. Before working on any of those topics, run `find .private -name '*.md'` and read the relevant file. Never copy their contents (hosts, IPs, credentials, infra details) into tracked files, commits, PRs or issues. These docs come from another project: verify their claims against this repo.

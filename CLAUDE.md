@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # Project Development Preferences
 
 ## Commits & PRs
